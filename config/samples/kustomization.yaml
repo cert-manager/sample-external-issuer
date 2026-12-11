@@ -6,6 +6,7 @@ resources:
 
 - certificate_clusterissuer.yaml
 - certificate_issuer.yaml
+- certificate_issuer_ecdsa.yaml
 - certificaterequest_clusterissuer.yaml
 - certificaterequest_issuer.yaml
 - secret_clusterissuer.yaml

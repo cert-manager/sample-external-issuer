@@ -26,8 +26,20 @@ jobs:
       - name: Verify kind installation
         run: kind version
 
-      - name: Create kind cluster
-        run: kind create cluster
+      # cert-manager v1.22 is not released yet, so build it from the commit
+      # that changed the default key usages for ECDSA and Ed25519 keys
+      # (cert-manager/cert-manager#9599). The cert-manager Makefile creates the
+      # kind cluster and installs cert-manager into it. VERSION is set because
+      # the shallow clone has no tags to derive a chart version from.
+      - name: Clone cert-manager
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: cert-manager/cert-manager
+          ref: a46221b12bb8d5509cbb534cc8b736c7fb70056d
+          path: _cert-manager
+
+      - name: Create kind cluster and install cert-manager from source
+        run: make -C _cert-manager VERSION=v1.22.0-a46221b12 e2e-setup-kind e2e-setup-certmanager
 
       - name: Running Test e2e
         run: |
