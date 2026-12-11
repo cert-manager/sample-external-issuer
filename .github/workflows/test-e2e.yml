@@ -38,7 +38,11 @@ jobs:
           ref: a46221b12bb8d5509cbb534cc8b736c7fb70056d
           path: _cert-manager
 
+      # cert-manager needs a newer Go than this repository's go.mod asks
+      # setup-go to install, so let the go command download it.
       - name: Create kind cluster and install cert-manager from source
+        env:
+          GOTOOLCHAIN: auto
         run: make -C _cert-manager VERSION=v1.22.0-a46221b12 e2e-setup-kind e2e-setup-certmanager
 
       - name: Running Test e2e
