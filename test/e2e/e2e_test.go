@@ -114,6 +114,15 @@ var _ = Describe("Manager", Ordered, func() {
 				_, _ = fmt.Fprintf(GinkgoWriter, "Failed to get Kubernetes events: %s", err)
 			}
 
+			By("Fetching CertificateRequests")
+			cmd = exec.Command("kubectl", "get", "certificaterequests.cert-manager.io", "-o", "wide")
+			requestsOutput, err := utils.Run(cmd)
+			if err == nil {
+				_, _ = fmt.Fprintf(GinkgoWriter, "CertificateRequests:\n%s", requestsOutput)
+			} else {
+				_, _ = fmt.Fprintf(GinkgoWriter, "Failed to get CertificateRequests: %s", err)
+			}
+
 			By("Fetching curl-metrics logs")
 			cmd = exec.Command("kubectl", "logs", "curl-metrics", "-n", namespace)
 			metricsOutput, err := utils.Run(cmd)
@@ -282,6 +291,10 @@ var _ = Describe("Manager", Ordered, func() {
 				"certificates.cert-manager.io", "certificate-by-sampleissuer")
 			_, err = utils.Run(cmd)
 			Expect(err).NotTo(HaveOccurred(), "Certificate by SampleIssuer did not get Ready")
+			cmd = exec.Command("kubectl", "wait", "--for=condition=Ready", "--timeout=5s",
+				"certificates.cert-manager.io", "certificate-by-sampleissuer-ecdsa")
+			_, err = utils.Run(cmd)
+			Expect(err).NotTo(HaveOccurred(), "ECDSA Certificate by SampleIssuer did not get Ready")
 
 			By("waiting for SampleClusterIssuer sample resources to become Ready")
 			cmd = exec.Command("kubectl", "wait", "--for=condition=Ready", "--timeout=5s",
