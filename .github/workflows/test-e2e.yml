@@ -43,7 +43,11 @@ jobs:
       - name: Create kind cluster and install cert-manager from source
         env:
           GOTOOLCHAIN: auto
-        run: make -C _cert-manager VERSION=v1.22.0-a46221b12 e2e-setup-kind e2e-setup-certmanager
+        # Remove the clone afterwards, because "make manifests" runs
+        # controller-gen on every directory below this one.
+        run: |
+          make -C _cert-manager VERSION=v1.22.0-a46221b12 e2e-setup-kind e2e-setup-certmanager
+          rm -rf _cert-manager
 
       - name: Running Test e2e
         run: |
