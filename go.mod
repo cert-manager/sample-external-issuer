@@ -7,8 +7,8 @@ godebug default=go1.23
 require (
 	github.com/cert-manager/cert-manager v1.22.0
 	github.com/cert-manager/issuer-lib v0.14.0
-	github.com/onsi/ginkgo/v2 v2.38.0
-	github.com/onsi/gomega v1.46.0
+	github.com/onsi/ginkgo/v2 v2.39.0
+	github.com/onsi/gomega v1.47.0
 	k8s.io/api v0.37.4
 	k8s.io/apimachinery v0.37.4
 	k8s.io/client-go v0.37.4
